@@ -1,0 +1,10 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/GameUIUSS.uss?fileID=7433441132597879392&amp;guid=fcf5a2b014c9c624d9554c1b2efd55e7&amp;type=3#GameUIUSS"/>
+    <ui:VisualElement name="pause-menu" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.333);">
+        <ui:VisualElement name="button-container" style="flex-grow: 1; align-self: center; width: 171px; background-color: rgba(0, 0, 0, 0.353);">
+            <ui:Button text="Button" name="resume-button" class="button" style="align-self: center; align-content: flex-start;"/>
+            <ui:Button text="Button" name="main-menu-button" class="button" style="align-self: center; align-content: flex-start;"/>
+            <ui:Button text="Button" name="quit-button" class="button" style="align-self: center; align-content: flex-start;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

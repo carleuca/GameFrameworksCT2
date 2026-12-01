@@ -1,0 +1,81 @@
+TO ADD IN GAME UI SCRIPT:
+FOR HEART CONTAINER:
+
+private List<VisualElement> fullHearts;
+private List<VisualElement> emptyHearts;
+
+in Awake()
+
+fullHearts = root.Query<VisualElement>(name: "heart-image").ToList();
+emptyHearts = root.Query<VisualElement>(name: "heart-empty").ToList();
+
+add this method:
+public void UpdateHearts(int health)
+{
+    for (int i = 0; i < fullHearts.Count; i++)
+    {
+        if (health <= i)
+        {
+            fullHearts[i].style.opacity = 0;
+            emptyHearts[i].style.visibility = Visibility.Visible;
+            Debug.Log("Showing empty heart " + i);
+        }
+    }
+}
+
+
+FOR HP BAR:
+private VisualElement healthBarMask;
+
+in Awake()
+healthBarMask = root.Q<VisualElement>("health-bar-mask");
+
+add this method:
+public void UpdateHealthBar(int health, int maxHealth)
+{
+    if (healthBarMask != null)
+    {
+        float healthPercent = (float)health / maxHealth * 100f;
+        healthBarMask.style.width = Length.Percent(healthPercent);
+        Debug.Log("Percentage = " + healthPercent);
+    }
+}
+
+TO ADD IN HEALTH SYSTEM SCRIPT:
+HEART CONTAINER:
+in Start()
+if (gameUI != null)
+{
+    gameUI.UpdateHearts(currentHealth);
+}
+
+in TakeDamage()
+if (gameUI != null)
+{
+    gameUI.UpdateHearts(currentHealth);
+}
+
+HP BAR:
+
+Just add this line inside both conditions (as above)
+gameUI.UpdateHealthBar(currentHealth, maxHealth);
+
+
+FOR SOUND:
+TO ADD IN HEALTH SYSTEM SCRIPT
+
+private AudioSource audioSource;
+[SerializeField] private AudioClip damageSound;
+[SerializeField] private AudioClip gameOverSound;
+
+in Start()
+audioSource = GetComponent<AudioSource>();
+
+add this like in TakeDamage() inside the condition where it checks if the health reaches 0
+audioSource.PlayOneShot(gameOverSound);
+
+add this condition inside the same method:
+if (audioSource != null && damageSound != null)
+{
+    audioSource.PlayOneShot(damageSound);
+}
